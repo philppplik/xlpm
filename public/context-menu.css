@@ -1,0 +1,39 @@
+.project-context-menu[hidden] { display: none; }
+.project-context-menu {
+  position: fixed;
+  z-index: 10000;
+  min-width: 220px;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 6px;
+  border: 1px solid #4b4d4a;
+  border-radius: 12px;
+  background: #242624;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+}
+.project-context-item {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #f6f7f5;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.project-context-item:hover, .project-context-item:focus-visible {
+  outline: none;
+  background: #3b4832;
+  color: #c6ff92;
+}
+.project-card-wrap { position: relative; min-width: 0; }
+#app .project-card-wrap .page-card { width: 100%; height: 100%; display: block; }
+.project-menu-trigger {
+  position: absolute; z-index: 2; top: 12px; right: 12px;
+  width: 40px; height: 40px; padding: 0; border: 1px solid #ffffff35;
+  border-radius: 10px; background: #202320; color: #fff; font: 700 23px/1 system-ui,sans-serif;
+  cursor: pointer;
+}
+.project-menu-trigger:hover { background: #354332; }
+.project-menu-trigger:focus-visible { outline: 2px solid #b3f56d; outline-offset: 2px; }

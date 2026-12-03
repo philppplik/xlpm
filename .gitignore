@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log
+.wasmer/
+wasmer-config/
+backups/
+dumps/
+coverage/

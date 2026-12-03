@@ -1,0 +1,49 @@
+#code-editor{container:project-editor / inline-size}
+#code-editor .workbench-switch{display:none;gap:.3rem;margin:1.25rem 0 .45rem}
+#code-editor .code-layout{display:grid;grid-template-columns:minmax(10rem,13rem) minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid #404440;border-radius:16px;overflow:hidden;background:#1c1e1c;min-height:0}
+#code-editor :is(.file-sidebar,.code-work,.code-preview-wrap){min-width:0;border:0;border-radius:0;overflow:hidden;background:#1c1e1c;display:flex;flex-direction:column}
+#code-editor .file-sidebar{padding:0}
+#code-editor :is(.code-work,.code-preview-wrap){border-inline-start:1px solid #404440}
+#code-editor .code-preview-wrap{grid-column:auto}
+#code-editor .code-layout[data-preview-expanded=true]{grid-template-columns:minmax(0,1fr)}
+#code-editor .code-layout[data-preview-expanded=true] :is(.file-sidebar,.code-work){display:none}
+#code-editor .code-layout[data-preview-expanded=true] .code-preview-wrap{border:0}
+#code-editor .code-layout[data-preview-expanded=true] .preview-stage{height:clamp(400px,69vh,820px)}
+#code-editor :is(.file-head,.code-tab){height:auto;min-height:3rem;padding:.5rem .75rem;border-bottom:1px solid #404440;display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#f1f2ef;font-size:.88rem}
+#code-editor .file-head h3{font-size:.88rem;margin:0}
+#code-editor .code-tab span{float:none;color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#code-editor .workbench-button,#code-editor .workbench-switch button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #5b6058;border-radius:40px;background:transparent;color:#eff3eb;padding:.35rem .55rem;font:inherit;font-size:.75rem;font-weight:600;flex-shrink:0}
+#code-editor .workbench-button:hover,#code-editor .workbench-switch button:hover{background:#343934}
+#code-editor .workbench-switch button[aria-pressed=true]{background:#b3f56d;border-color:#b3f56d;color:#172015}
+#code-editor #file-search{font-size:.78rem;padding:.42rem .6rem;border-radius:40px;margin:.65rem .65rem .35rem;width:calc(100% - 1.3rem)}
+#files{padding:.3rem .35rem;max-height:405px;overflow:auto;flex:1;min-height:8rem}
+.file-tree-row{display:flex;align-items:center;min-width:0;border-radius:7px}
+.file-tree-row.selected{background:#344a34}
+.file-tree-name,.file-action{border:0;background:transparent;color:#e5ebe4;cursor:pointer}
+.file-tree-name{flex:1;min-width:0;padding:.46rem .38rem;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem}
+.file-kind{display:inline-block;color:#aacd9e;min-width:1.45rem;font:700 .65rem ui-monospace,monospace}
+.file-action{padding:.42rem .3rem;min-width:1.75rem;color:#c8c8c8}
+.file-action:hover{color:#c9f99c}
+.file-tree-row:hover:not(.selected){background:#ffffff0b}
+.file-tree-empty{padding:.45rem;color:#aeb9ac}
+.workbench-uploads{display:flex;flex-wrap:wrap;gap:.38rem;padding:.65rem;border-top:1px solid #404440}
+.workbench-uploads small{flex-basis:100%;color:#aeb9ac;font-size:.72rem}
+.code-file-meta{min-height:2rem;padding:.45rem .75rem;border-top:1px solid #404440;color:#aeb9ac;font-size:.75rem;overflow-wrap:anywhere}
+#code-editor .code-work textarea,#code-editor .code-work #codemirror{flex:1;min-height:350px}
+#code-editor .code-work .cm-editor{height:100%;max-height:570px}
+#code-editor .preview-page-bar{display:flex;gap:.45rem;padding:.45rem .65rem 0}
+#code-editor .preview-page-bar select{min-width:0;flex:1;font-size:.75rem;padding:.35rem .5rem;border:1px solid #51564e;border-radius:40px;background:#212521;color:#f2f4f0;text-overflow:ellipsis}
+#code-editor .preview-controls{padding:.45rem .65rem;gap:.28rem}
+#code-editor .preview-controls button{border-radius:40px;padding:.28rem .6rem}
+#code-editor .preview-stage{background:#282d29;min-height:385px;height:clamp(385px,53vh,660px)}
+@container project-editor (max-width:900px){
+  #code-editor .workbench-switch{display:flex}
+  #code-editor .code-layout{grid-template-columns:minmax(0,1fr);margin-block-start:0}
+  #code-editor .code-layout[data-active-pane=files] :is(.code-work,.code-preview-wrap),#code-editor .code-layout[data-active-pane=source] :is(.file-sidebar,.code-preview-wrap),#code-editor .code-layout[data-active-pane=preview] :is(.file-sidebar,.code-work){display:none}
+  #code-editor :is(.code-work,.code-preview-wrap){border:0}
+  #expand-preview{display:none!important}
+}
+
+.workbench-uploads progress{width:100%;height:.45rem;accent-color:#b3f56d}
+
+.project-runtime-summary{margin:.8rem 0;padding:.65rem .85rem;border-radius:10px;background:#2b3427;color:#dbe9d6;font-size:.8rem}

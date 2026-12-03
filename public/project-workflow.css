@@ -1,0 +1,11 @@
+.project-disclosure {margin-block:.7rem;padding:0;overflow:clip}
+.project-disclosure > summary {padding:.85rem 1rem;cursor:pointer;font-weight:600}
+.project-disclosure > :not(summary) {margin:.4rem 1rem 1rem}
+.project-disclosure > .panel {border:0;box-shadow:none}
+#code-editor[data-project-role=viewer] :is(#code-publish,#code-save,#add-file,.file-action,.workbench-uploads,.project-address-options,#code-history button:not(#code-history-toggle)) {display:none}
+#code-editor[data-project-role=viewer] .publish-menu summary {border-radius:.5rem}
+.manifest-guide {margin-block:.85rem}
+.manifest-guide summary {cursor:pointer}
+.manifest-guide dl {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.55rem 1rem;font-size:.9rem}
+.manifest-guide dt {font-family:monospace}
+.manifest-guide dd {margin:0}

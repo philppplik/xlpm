@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projekt-Secrets für TypeScript und Python | xlpm</title>
+  <link rel="icon" href="/xlpm-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/docs.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <a class="brand" href="https://xlpm.de/" aria-label="xlpm Startseite"><img src="/xlpm-logo.svg" alt=""><span>xlpm</span></a>
+      <nav aria-label="Hauptnavigation"><a href="/documentation">Dokumentation</a></nav>
+      <a class="button primary top-link" href="https://app.xlpm.de/">Anmelden</a>
+    </header>
+    <main class="docs"><div class="docs-layout">
+      <aside><a class="docs-back" href="/documentation">← Dokumentation</a><nav aria-label="Kapitel"><a href="/documentation/datenbank">Projektdatenbank und API</a><a href="/documentation/automatisierung">REST, MCP und CI</a><a href="/documentation/runtimes" aria-current="page">Isolierte Runtimes</a></nav></aside>
+      <article>
+        <h1>Projekt-Secrets für TypeScript und Python</h1>
+        <p class="docs-lead">Dein Backend ruft freigegebene Secrets aus seinem eigenen Wasmer-Dienst ab.</p>
+        <ol>
+          <li>Lege im xlpm-Projekt unter <strong>Backend → Projekt-Secrets</strong> die Werte an.</li>
+          <li>Öffne <strong>Isolierte Runtimes</strong>, wähle die Sprache und markiere die Namen, die dieser Server lesen soll.</li>
+          <li>Stelle den Runtime-Schlüssel aus und kopiere ihn. Deploye pro Projekt einen eigenen Wasmer-Dienst. Lege im Wasmer-Dashboard dieses Dienstes <code>XLPM_RUNTIME_TOKEN</code> als Secret an und wähle <strong>Save and Redeploy</strong>.</li>
+        </ol>
+        <p>Der statische xlpm-Editor veröffentlicht Browserdateien. Den TypeScript- oder Python-Server deployst du aus seinem lokalen Projektordner mit der Wasmer-CLI.</p>
+        <h2>TypeScript</h2>
+        <p>Kompiliere deinen TypeScript-Server im Build zu JavaScript. Rufe die Funktion ausschließlich aus diesem Server auf.</p>
+        <pre><code>export async function loadSecrets(): Promise&lt;Record&lt;string, string&gt;&gt; {
+  const token = process.env.XLPM_RUNTIME_TOKEN
+  if (!token) throw new Error('Runtime-Schlüssel fehlt')
+  const url = 'https://app.xlpm.de/api/runtime/v1/typescript/secrets'
+  const response = await fetch(url, {
+    headers: { Authorization: 'Bearer ' + token },
+    redirect: 'error',
+    signal: AbortSignal.timeout(5000)
+  })
+  if (!response.ok) throw new Error('Projekt-Secrets sind nicht verfügbar')
+  const { secrets } = await response.json()
+  return secrets
+}</code></pre>
+        <h2>Python</h2>
+        <p>Füge <code>certifi</code> zu <code>requirements.txt</code> hinzu, damit die Wasmer-Runtime öffentliche TLS-Zertifikate mit einem aktuellen CA-Bundle prüfen kann.</p>
+        <pre><code>import json
+import os
+import ssl
+import urllib.request
+import certifi
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+def load_secrets() -&gt; dict[str, str]:
+    token = os.environ["XLPM_RUNTIME_TOKEN"]
+    url = "https://app.xlpm.de/api/runtime/v1/python/secrets"
+    request = urllib.request.Request(
+        url, headers={"Authorization": "Bearer " + token}
+    )
+    context = ssl.create_default_context(cafile=certifi.where())
+    https = urllib.request.HTTPSHandler(context=context)
+    with urllib.request.build_opener(NoRedirect, https).open(request, timeout=5) as response:
+        return json.load(response)["secrets"]</code></pre>
+        <h2>Secrets ändern und Schlüssel widerrufen</h2>
+        <p>Bei jedem erneuten Abruf gelten die aktuellen Werte und Freigaben. Bereits geladene Werte bleiben bis zum nächsten Abruf im Speicher deines Dienstes. Ein neu ausgestellter Schlüssel ersetzt den bisherigen Schlüssel derselben Sprache. Lege den neuen Schlüssel im Wasmer-Dienst ab und deploye neu.</p>
+        <p>Verwende die Werte für serverseitige Aufrufe. Halte Schlüssel und Inhalte aus Browser-Code, URLs, Antworten und Logs heraus.</p>
+      </article>
+    </div></main>
+  </div>
+</body>
+</html>

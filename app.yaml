@@ -1,0 +1,68 @@
+kind: wasmer.io/App.v0
+name: xlpm-staging-phpaulik
+owner: philipp_l_paulik
+package: .
+locality:
+  regions:
+  - fr-roub1
+env:
+  NODE_ENV: production
+  COOKIE_SECURE: 'true'
+  REGISTRATION_ENABLED: 'true'
+  PLATFORM_SUBDOMAIN_ENABLED: 'true'
+  PLATFORM_WILDCARD_CNAME: y0h0ijtm77y9.id.wasmer.app
+  XLPM_DNS_RESOLVER: doh
+capabilities:
+  database:
+    engine: postgres
+app_id: da_2qMIbt8U31ZO
+annotations:
+  anybuild.run/config:
+    commands:
+      start: node server.mjs
+    edgejs_enable: true
+    edgejs_precompile: true
+    name: out
+    node_install_inputs:
+    - package.json
+    node_package_manager: npm
+    node_package_name: xlpm-platform
+    node_remove_native_binaries: true
+    node_server: express
+    npm_version: '11'
+    services:
+    - engine: postgres
+      name: database
+    node_install_requires_all_files: true
+  anybuild.run/provider: node
+  anybuild.run/version: 0.34.0
+  wasmer.io/version: 7.5.0
+enableDatabase: true
+jobs:
+  - name: reconcile-domains-after-deploy
+    trigger: post-deployment
+    timeout: 8m
+    action:
+      execute:
+        command: node
+        env:
+          PLATFORM_SUBDOMAIN_ENABLED: 'true'
+          PLATFORM_WILDCARD_CNAME: y0h0ijtm77y9.id.wasmer.app
+          XLPM_DNS_RESOLVER: doh
+        cli_args:
+          - /app/domain-renew-worker.mjs
+  - name: renew-domain-bindings
+    trigger: 10m
+    timeout: 8m
+    max_schedule_drift: 5m
+    retries: 2
+    action:
+      execute:
+        command: node
+        env:
+          PLATFORM_SUBDOMAIN_ENABLED: 'true'
+          PLATFORM_WILDCARD_CNAME: y0h0ijtm77y9.id.wasmer.app
+          XLPM_DNS_RESOLVER: doh
+        cli_args:
+          - /app/domain-renew-worker.mjs
+

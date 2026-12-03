@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {validDeliveryHost,verifyDeliveryRequest,contentType} from './delivery-contract.mjs';
+const secret='0123456789abcdef'.repeat(4), timestamp='1760000000', host='page.example.com', path='index.html', now=Number(timestamp)*1000;
+const signature=crypto.createHmac('sha256',secret).update(`${timestamp}\n${host}\n${path}`).digest('hex');
+test('accepts correct scoped signature',()=>assert.equal(verifyDeliveryRequest({secret,timestamp,signature,host,path,now}),true));
+test('rejects tampered host, path, timestamp, signature and weak secret',()=>{for(const change of [{host:'evil.example.com'},{path:'other.html'},{timestamp:'1760000061'},{signature:'0'.repeat(64)},{secret:'weak'},{now:now+61000}]) assert.equal(verifyDeliveryRequest({secret,timestamp,signature,host,path,now,...change}),false);});
+test('rejects invalid hosts and unsafe paths',()=>{for(const h of ['app.example.com:443','APP.example.com','-x.example','example.com.','localhost','a..example']) assert.equal(validDeliveryHost(h),false);for(const p of ['../secret','/index.html','x%2findex','x?evil','x\nheader']) assert.equal(verifyDeliveryRequest({secret,timestamp,signature,host,path:p,now}),false);});
+test('maps JavaScript and defaults to non-executable type',()=>{assert.equal(contentType('app.js'),'text/javascript; charset=utf-8');assert.equal(contentType('config.unknown'),'application/octet-stream');});

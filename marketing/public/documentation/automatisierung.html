@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Dateien und Kennzahlen mit einem Workspace-Schlüssel abrufen und Entwürfe aus einer Pipeline aktualisieren.">
+  <meta name="theme-color" content="#111713">
+  <title>REST, MCP und CI | xlpm</title>
+  <link rel="icon" href="/xlpm-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/docs.css">
+</head>
+<body id="top">
+  <div class="shell">
+    <header class="header">
+      <a class="brand" href="https://xlpm.de/" aria-label="xlpm Startseite"><img src="/xlpm-logo.svg" alt=""><span>xlpm</span></a>
+      <nav aria-label="Hauptnavigation"><a href="https://xlpm.de/#produkt">Vorteile</a><a href="https://xlpm.de/#ablauf">Ablauf</a><a href="https://xlpm.de/#preise">Preise</a><a href="https://xlpm.de/#faq">FAQ</a><a href="/documentation">Dokumentation</a></nav>
+      <a class="button primary top-link" href="https://app.xlpm.de/">Anmelden</a>
+    </header>
+<main class="docs"><div class="docs-layout"><aside><a class="docs-back" href="/documentation">← Dokumentation</a><nav aria-label="Kapitel"><a href="/documentation/erste-schritte">Erste Schritte</a><a href="/documentation/dateien">Dateien und ZIP-Import</a><a href="/documentation/domains">Domains und Pfade</a><a href="/documentation/kurzlinks">Kurzlinks</a><a href="/documentation/ki">KI und Kontingente</a><a href="/documentation/datenbank">Projektdatenbank und API</a><a href="/documentation/automatisierung" aria-current="page">REST, MCP und CI</a><a href="/documentation/vorlagen">Projektvorlagen</a></nav></aside><article><h1>REST, MCP und CI</h1><p class="docs-lead">Dateien und Kennzahlen mit einem Workspace-Schlüssel abrufen und Entwürfe aus einer Pipeline aktualisieren.</p><h2>Einen Schlüssel einrichten</h2><p>Öffne in der App <strong>Einstellungen → API-Schlüssel</strong>. Gib jedem Client einen eigenen Workspace-Schlüssel und wähle die benötigten Berechtigungen. Projektzugriffe gelten für Projekte, deren Eigentümer du bist. Speichere den Schlüssel im Secret-Speicher deiner Pipeline oder deines MCP-Clients. Für einen Wechsel hinterlegst du zuerst einen neuen Schlüssel, prüfst den Zugriff und widerrufst anschließend den alten.</p>
+<h2>REST-Endpunkte und Scopes</h2><p>Die Basisadresse lautet <code>https://api.xlpm.de/v1</code>. Sende den Schlüssel bei jeder Anfrage im Header <code>Authorization: Bearer …</code>. Ersetze <code>{id}</code> durch die Projekt-ID.</p>
+<ul><li><code>projects:read</code> für <code>GET /projects</code> – eigene Projekte und ihre IDs.</li><li><code>files:read</code> für <code>GET /projects/{id}/files</code> – Dateien des Entwurfs und Revision.</li><li><code>files:write</code> für <code>PATCH /projects/{id}/files</code> – Änderungen am Entwurf speichern.</li><li><code>analytics:read</code> für <code>GET /projects/{id}/analytics</code> – Projektkennzahlen abrufen.</li><li><code>links:read</code> für <code>GET /short-links</code> – Kurzlinks abrufen.</li></ul>
+<h2>Ein Projekt aus der Shell abrufen</h2><p>Hinterlege den Schlüssel als <code>XLPM_WORKSPACE_KEY</code> in der Umgebung. Der erste Aufruf liefert die Projektliste. Setze anschließend <code>PROJECT_ID</code> auf die gewünschte ID.</p>
+<pre><code>API=https://api.xlpm.de/v1
+curl --fail-with-body -sS -H "Authorization: Bearer $XLPM_WORKSPACE_KEY" "$API/projects"
+curl --fail-with-body -sS -H "Authorization: Bearer $XLPM_WORKSPACE_KEY" "$API/projects/$PROJECT_ID/files"</code></pre>
+<h2>Entwürfe aus einer Pipeline aktualisieren</h2><p>Lies zuerst die aktuelle Revision und die Dateien ein. Übergib beim Schreiben die gelesene Revision zusammen mit den geänderten Dateien. Falls inzwischen jemand den Entwurf bearbeitet hat, lade den aktuellen Stand und prüfe die Unterschiede, bevor du den Schreibvorgang wiederholst. Öffne danach in der App die Vorschau und veröffentliche den geprüften Entwurf dort.</p>
+<p>Das folgende Shell-Beispiel setzt <code>curl</code> und <code>jq</code> voraus. Es aktualisiert eine vorhandene <code>index.html</code> mit deiner lokal geprüften Version. Der Schlüssel benötigt <code>files:read</code> und <code>files:write</code>.</p>
+<pre><code>set -eu
+URL="https://api.xlpm.de/v1/projects/$PROJECT_ID/files"
+AUTH="Authorization: Bearer $XLPM_WORKSPACE_KEY"
+work=$(mktemp -d)
+trap 'rm -f "$work/current.json" "$work/update.json"; rmdir "$work"' EXIT
+curl --fail-with-body -sS -H "$AUTH" "$URL" -o "$work/current.json"
+jq -e --rawfile source ./index.html '
+  select(any(.files[]; .path == "index.html"))
+  | {revision, files: [{path: "index.html", content: $source}]}
+' "$work/current.json" &gt; "$work/update.json"
+curl --fail-with-body -sS -X PATCH -H "$AUTH" -H 'Content-Type: application/json' \
+  --data-binary "@$work/update.json" "$URL"</code></pre>
+<p>Die Antwort enthält die neue <code>revision</code>. Ein erneuter Schreibversuch mit der alten Revision führt zu einem Konflikt. Für die Pipeline lässt sich dieser Fehler anhand des HTTP-Status 409 erkennen.</p><h2>Mit einem MCP-Client verbinden</h2><p>Trage <code>https://llms.xlpm.de/mcp</code> als HTTP-Endpunkt ein und hinterlege den Bearer-Schlüssel im Client. Der Server verwendet HTTP POST und JSON-RPC. Der Client sendet <code>Accept: application/json, text/event-stream</code>. Lass dir über <code>tools/list</code> die verfügbaren Werkzeuge und ihre Eingabefelder anzeigen. Ermittle die Projekt-ID mit <code>project_list</code> und übergib sie als <code>projectId</code> an <code>project_analytics</code> oder <code>project_files</code>. Für Kurzlinks gibt es <code>short_links_list</code>. Mit <code>project_update_files</code> übergibst du zusätzlich <code>revision</code> und <code>files</code> wie beim REST-Aufruf. Für eine Auswertung der Projektkennzahlen genügen die Scopes <code>projects:read</code> und <code>analytics:read</code>.</p>
+<p>Für Zugriffe auf Datensätze einer Sammlung erstellst du ein projektspezifisches Token im Bereich <strong>Backend</strong>. Beispiele findest du unter <a href="/documentation/datenbank">Projektdatenbank und API</a>.</p></article></div></main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-about"><a class="brand" href="https://xlpm.de/" aria-label="xlpm Startseite"><img src="/xlpm-logo.svg" alt=""><span>xlpm</span></a></div>
+        <div class="footer-column"><h3>Plattform</h3><a href="https://xlpm.de/#produkt">Vorteile</a><a href="https://xlpm.de/#ablauf">Ablauf</a><a href="https://xlpm.de/#preise">Preise</a></div>
+        <div class="footer-column"><h3>Hilfe</h3><a href="/documentation">Dokumentation</a><a href="https://xlpm.de/#faq">Häufige Fragen</a><a href="https://app.xlpm.de/">Anmelden</a></div>
+        <div class="footer-column"><h3>Rechtliches</h3><a href="https://xlpm.de/impressum.html">Impressum</a><a href="https://xlpm.de/datenschutz.html">Datenschutz</a><a href="https://xlpm.de/agb.html">Nutzung</a></div>
+      </div>
+      <div class="footer-bottom"><span>© xlpm</span><a href="#top">Nach oben ↑</a></div>
+    </footer>
+  </div>
+</body>
+</html>

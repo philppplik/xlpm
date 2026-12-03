@@ -1,0 +1,21 @@
+#project-analytics{width:100%;min-width:0}
+#project-analytics>header,#analytics-metrics{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#project-analytics>header{margin:1.5rem 0}
+#project-analytics>header p,#analytics-title,#analytics-metrics dd{margin:0}
+#project-analytics>header p,#analytics-metrics dt{color:var(--muted,#aaa)}
+#analytics-title{overflow-wrap:anywhere;font-size:clamp(1.6rem,4vw,2.4rem)}
+#analytics-metrics>div,#analytics-report>section{border:1px solid var(--xlpm-ui-outline,#373737);border-radius:var(--xlpm-surface-radius,12px);padding:clamp(.9rem,2vw,1.4rem);background:var(--xlpm-ui-surface,#202020)}
+#analytics-metrics>div{flex:1 1 9rem}#analytics-metrics dd{font-size:2rem;font-weight:650}
+#analytics-report>section{margin:1rem 0}#analytics-report h2{font-size:1.2rem;margin-top:0}
+#project-analytics .scroll{max-height:24rem;overflow:auto}
+#project-analytics table{width:100%;border-collapse:collapse;text-align:left}
+#project-analytics td,#project-analytics th,#analytics-audit li{padding:.55rem;border-bottom:1px solid var(--xlpm-ui-outline,#373737)}
+#analytics-audit{list-style:none;padding:0}
+#project-analytics summary{cursor:pointer;padding:.65rem 0}
+#analytics-chart{height:6rem;margin:1rem 0;border-bottom:1px solid var(--xlpm-ui-outline,#373737)}
+#analytics-chart svg{height:100%;width:100%}#analytics-chart rect{fill:var(--xlpm-accent,#c2ff83)}
+#analytics-linkForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.85rem;align-items:end}
+#project-analytics label{display:grid;gap:.35rem}
+#analytics-linkForm label:last-child{grid-column:1/-1}
+#project-analytics [hidden]{display:none}
+#project-actions>summary{font:700 1.3rem/1 system-ui;min-width:44px;min-height:44px}

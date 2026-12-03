@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="JSON-Datensätze verwalten und über HTTP abrufen.">
+  <meta name="theme-color" content="#111713">
+  <title>Projektdatenbank und API | xlpm</title>
+  <link rel="icon" href="/xlpm-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/docs.css">
+</head>
+<body id="top">
+  <div class="shell">
+    <header class="header">
+      <a class="brand" href="https://xlpm.de/" aria-label="xlpm Startseite"><img src="/xlpm-logo.svg" alt=""><span>xlpm</span></a>
+      <nav aria-label="Hauptnavigation"><a href="https://xlpm.de/#produkt">Vorteile</a><a href="https://xlpm.de/#ablauf">Ablauf</a><a href="https://xlpm.de/#preise">Preise</a><a href="https://xlpm.de/#faq">FAQ</a><a href="/documentation">Dokumentation</a></nav>
+      <a class="button primary top-link" href="https://app.xlpm.de/">Anmelden</a>
+    </header>
+<main class="docs"><div class="docs-layout"><aside><a class="docs-back" href="/documentation">← Dokumentation</a><nav aria-label="Kapitel"><a href="/documentation/erste-schritte">Erste Schritte</a><a href="/documentation/dateien">Dateien und ZIP-Import</a><a href="/documentation/domains">Domains und Pfade</a><a href="/documentation/kurzlinks">Kurzlinks</a><a href="/documentation/ki">KI und Kontingente</a><a href="/documentation/datenbank" aria-current="page">Projektdatenbank und API</a><a href="/documentation/automatisierung">REST, MCP und CI</a><a href="/documentation/vorlagen">Projektvorlagen</a></nav></aside><article><h1>Projektdatenbank und API</h1><p class="docs-lead">JSON-Datensätze verwalten und über HTTP abrufen.</p><h2>Eine Sammlung anlegen</h2><p>Öffne im Projekteditor <strong>Backend</strong>. Lege eine Sammlung für zusammengehörige JSON-Objekte an, etwa <code>produkte</code>. Erstelle einen Datensatz mit dem Feld <code>name</code> und dem Wert <code>Notizbuch</code>. Im Editor kannst du Datensätze lesen, bearbeiten und löschen.</p><h2>Zugriff festlegen</h2><p>Aktiviere öffentliches Lesen nur für Inhalte, die jeder abrufen darf. Für private Lesezugriffe erstelle ein Token mit Leserecht. Für Änderungen benötigst du ein Token mit Schreibrecht. Sende das Token als <code>Authorization: Bearer …</code> von deinem eigenen Server aus. Speichere es außerhalb deiner veröffentlichten Dateien. Im Backend kannst du Tokens widerrufen.</p><h2>Datensätze abrufen und schreiben</h2><p>Setze <code>PROJECT_ID</code> auf deine Projekt-ID und <code>XLPM_TOKEN</code> auf dein Token. Ersetze im Pfad <code>produkte</code> durch den Slug deiner Sammlung.</p><pre><code>URL="https://api.xlpm.de/v1/projects/$PROJECT_ID/collections/produkte/records"
+
+curl -H "Authorization: Bearer $XLPM_TOKEN" "$URL"
+
+curl -X POST "$URL" &#92;
+  -H "Authorization: Bearer $XLPM_TOKEN" &#92;
+  -H "Content-Type: application/json" &#92;
+  -d '{"data":{"name":"Notizbuch"}}'</code></pre><p>Bei öffentlichem Lesezugriff genügt <code>curl "$URL"</code>. Für Browserzugriffe von deiner veröffentlichten Seite trage die API-Origin unter <strong>Externe APIs und Ressourcen → APIs und Verbindungen</strong> ein und veröffentliche erneut.</p><h2>Einzelne Datensätze</h2><p>Hänge die Datensatz-ID an die URL an, etwa <code>$URL/$RECORD_ID</code>. Mit <code>GET</code> liest du den Datensatz. Mit <code>PATCH</code> sendest du die aktualisierten Daten als JSON im Feld <code>data</code>. Mit <code>DELETE</code> löschst du ihn. Beide Änderungen erfordern Schreibrecht.</p></article></div></main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-about"><a class="brand" href="https://xlpm.de/" aria-label="xlpm Startseite"><img src="/xlpm-logo.svg" alt=""><span>xlpm</span></a></div>
+        <div class="footer-column"><h3>Plattform</h3><a href="https://xlpm.de/#produkt">Vorteile</a><a href="https://xlpm.de/#ablauf">Ablauf</a><a href="https://xlpm.de/#preise">Preise</a></div>
+        <div class="footer-column"><h3>Hilfe</h3><a href="/documentation">Dokumentation</a><a href="https://xlpm.de/#faq">Häufige Fragen</a><a href="https://app.xlpm.de/">Anmelden</a></div>
+        <div class="footer-column"><h3>Rechtliches</h3><a href="https://xlpm.de/impressum.html">Impressum</a><a href="https://xlpm.de/datenschutz.html">Datenschutz</a><a href="https://xlpm.de/agb.html">Nutzung</a></div>
+      </div>
+      <div class="footer-bottom"><span>© xlpm</span><a href="#top">Nach oben ↑</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+import {request as api,showError} from './app-errors.js';
+const section=document.querySelector('#account-overview');
+const style=document.createElement('link');style.rel='stylesheet';style.href='/profile-details.css';document.head.append(style);
+const panel=document.createElement('details');panel.className='profile-details';panel.setAttribute('aria-labelledby','profile-details-heading');
+const title=document.createElement('summary');title.id='profile-details-heading';title.textContent='Adresse und Kontaktdaten';
+const form=document.createElement('form');form.className='profile-details-form';
+const grid=document.createElement('div');grid.className='profile-details-grid';
+const entries=[['organization','Firma / Organisation','organization',120],['street','Straße und Hausnummer','address-line1',120],['addressExtra','Adresszusatz','address-line2',120],['postalCode','Postleitzahl','postal-code',24],['city','Ort','address-level2',100],['country','Land','country-name',100],['phone','Telefon','tel',40],['vatId','Umsatzsteuer-ID','off',40]];
+const inputs={};
+for(const [key,label,autocomplete,max] of entries){const wrap=document.createElement('div'),caption=document.createElement('label'),input=document.createElement('input');input.id='details-'+key;input.name=key;input.type='text';input.autocomplete=autocomplete;input.maxLength=max;caption.htmlFor=input.id;caption.textContent=label;wrap.append(caption,input);grid.append(wrap);inputs[key]=input;}
+const actions=document.createElement('div');actions.className='profile-details-actions';const button=document.createElement('button');button.type='submit';button.className='button button--secondary secondary';button.textContent='Kontodaten speichern';const status=document.createElement('p');status.className='muted';status.setAttribute('role','status');status.setAttribute('aria-live','polite');actions.append(button,status);form.append(grid,actions);panel.append(title,form);section.append(panel);
+let generation=0;
+async function load(){const current=++generation;for(const input of Object.values(inputs))input.value='';button.disabled=true;status.textContent='Kontodaten werden geladen …';try{const data=await api('/api/profile/details',{credentials:'same-origin',cache:'no-store'});if(current!==generation)return;for(const [key,input] of Object.entries(inputs))input.value=data.details?.[key]||'';status.textContent='';}catch(error){if(current===generation)showError(error,'Aktion fehlgeschlagen',status);}finally{if(current===generation)button.disabled=false;}}
+form.addEventListener('submit',async event=>{event.preventDefault();button.disabled=true;status.textContent='Wird gespeichert …';try{const data=await api('/api/profile/details',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,input.value])))});for(const [key,input] of Object.entries(inputs))input.value=data.details?.[key]||'';status.textContent='Kontodaten gespeichert.';}catch(error){showError(error,'Aktion fehlgeschlagen',status);}finally{button.disabled=false;}});
+new MutationObserver(()=>{if(section.hidden){generation++;for(const input of Object.values(inputs))input.value='';status.textContent='';}else load();}).observe(section,{attributes:true,attributeFilter:['hidden']});
+if(!section.hidden)load();

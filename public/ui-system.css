@@ -1,0 +1,18 @@
+:root{--xlpm-accent:#b3f56d;--xlpm-avatar-yellow:#ecfa72;--xlpm-ui-outline:#51584f;--xlpm-ui-surface:#222521;--xlpm-ui-radius:40px;--xlpm-surface-radius:16px}
+#app .account-avatar{background:var(--xlpm-avatar-yellow);color:#141712;border:1px solid transparent;font-weight:800;font-size:.92rem;border-radius:50%}
+#app .account-avatar:hover{background:#f4ffab}
+.xlpm-icon-button{inline-size:2.5rem;block-size:2.5rem;display:inline-grid!important;place-items:center;padding:0!important;border-radius:var(--xlpm-ui-radius);color:#e2ece0;border:1px solid var(--xlpm-ui-outline);background:transparent}
+.xlpm-icon-button:hover{background:#303730;color:#fff}.xlpm-icon-button svg{width:1.05rem;height:1.05rem}
+#short-link-form{max-width:48rem}.short-link-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .85rem}.short-link-options select,.short-link-options input{border:1px solid var(--xlpm-ui-outline);border-radius:var(--xlpm-ui-radius);color:inherit;background:#222522;font:inherit;padding:.65rem .8rem;width:100%;margin-top:.35rem}.short-link-utm{margin:.9rem 0 1rem}.short-link-utm summary{cursor:pointer;font-size:.88rem;color:#c8d4c4}.short-link-utm label{margin:.65rem 0 .2rem}.short-link-stat{display:inline-block;font-size:.72rem;color:#c9ddbf;margin-top:.3rem}
+.xlpm-ai-message[data-activity=working] strong::before{content:'';display:inline-block;inline-size:.9rem;block-size:.9rem;vertical-align:-.1rem;margin-inline-end:.45rem;border-radius:50%;background:conic-gradient(from 45deg,#65705f,#bdff87,#65705f);mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0);animation:xlpm-think 1.25s linear infinite}@keyframes xlpm-think{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.xlpm-ai-message[data-activity=working] strong::before{animation:none}}
+@media(max-width:520px){.short-link-options{grid-template-columns:1fr}}
+.project-tools>*{min-width:0}
+.card-info>strong,.workspace-list strong,.management-head h2{overflow-wrap:anywhere}
+.project-card-wrap:focus-within .project-menu-trigger{opacity:1}
+@media(max-width:600px){
+  .workspace :is(.management-head,.section-head,.editor-head){gap:.75rem;flex-wrap:wrap}
+  .workspace .project-tools{display:grid;grid-template-columns:minmax(0,1fr)}
+  .workspace .project-tools :is(input,select){width:100%}
+  .workspace .workspace-list>li{min-width:0;flex-wrap:wrap}
+  .workspace :is(.project-menu-trigger,.workbench-switch button,.file-tree-name){min-height:2.5rem}
+}

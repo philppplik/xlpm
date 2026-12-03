@@ -1,0 +1,97 @@
+.xlpm-ai-toggle {border:1px solid #ffffff24;background:transparent;color:#edf1ec;border-radius:8px;font:inherit;font-weight:650;padding:8px 12px;white-space:nowrap}
+.xlpm-ai-toggle:hover,.xlpm-ai-close:hover{background:#2a2a2a}
+.xlpm-ai-toggle:focus-visible,.xlpm-ai-close:focus-visible,.xlpm-ai-panel button:focus-visible,.xlpm-ai-panel select:focus-visible{outline:2px solid #b3f56d;outline-offset:2px}
+#app .app-shell.ai-is-open{grid-template-columns:180px minmax(0,1fr) minmax(300px,360px)}
+#app .app-shell.sidebar-is-collapsed.ai-is-open{grid-template-columns:72px minmax(0,1fr) minmax(300px,360px)}
+.xlpm-ai-panel[hidden]{display:none!important}
+.xlpm-ai-panel{height:100%;min-width:0;display:flex;flex-direction:column;background:#191919;border-left:1px solid #ffffff12;color:#efefef;overflow:hidden}
+.xlpm-ai-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px;border-bottom:1px solid #ffffff12}
+.xlpm-ai-head strong{font-size:1rem}.xlpm-ai-head p{margin:4px 0 0;font-size:.8rem;color:#aaa}
+.xlpm-ai-close{border:0;background:transparent;color:#eee;font-size:1.5rem;line-height:1;width:32px;height:32px;border-radius:6px}
+.xlpm-ai-context{padding:16px 20px;border-bottom:1px solid #ffffff12}
+.xlpm-ai-context label,.xlpm-ai-form label{margin:0 0 8px;font-size:.8rem;color:#ddd}
+.xlpm-ai-context select{width:100%;background:#242424;color:#f4f4f4;border:1px solid #444;border-radius:8px;padding:9px;font:inherit}
+.xlpm-ai-context p,.xlpm-ai-proposal-info{font-size:.77rem;line-height:1.5;color:#b5b5b5;margin:10px 0 0}
+.xlpm-ai-messages{flex:1;min-height:60px;overflow-y:auto;padding:16px 20px;overflow-wrap:anywhere}
+.xlpm-ai-empty{color:#aaa;font-size:.875rem;line-height:1.55;margin:0}
+.xlpm-ai-message{padding:0 0 18px}.xlpm-ai-message strong{font-size:.75rem;color:#b3f56d}.xlpm-ai-message p{white-space:pre-wrap;line-height:1.55;font-size:.875rem;margin:6px 0 0}
+.xlpm-ai-proposal{padding:12px 20px;border-top:1px solid #ffffff12;max-height:32%;overflow:auto}
+.xlpm-ai-proposal strong{font-size:.875rem}.xlpm-ai-proposal ul{font: .75rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere;margin:8px 0;padding-left:20px}.xlpm-ai-proposal button{padding:8px 12px;font-size:.8rem}
+.xlpm-ai-proposal pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto;background:#111;border-radius:6px;padding:8px;color:#ddd}
+.xlpm-ai-form{border-top:1px solid #ffffff12;padding:16px 20px}.xlpm-ai-form textarea{resize:vertical;min-height:68px;max-height:160px;margin:0;padding:10px 12px;font-size:.875rem;line-height:1.45}
+.xlpm-ai-actions{display:flex;align-items:center;gap:10px;margin-top:10px}.xlpm-ai-actions button{margin-left:auto;padding:8px 14px}.xlpm-ai-status{margin:0;font-size:.75rem;line-height:1.4;color:#c2c2c2}
+@media(max-width:1100px){#app .app-shell.ai-is-open{grid-template-columns:180px minmax(0,1fr)}#app .app-shell.sidebar-is-collapsed.ai-is-open{grid-template-columns:72px minmax(0,1fr)}.xlpm-ai-panel{position:fixed;top:70px;right:0;bottom:0;height:auto;width:min(400px,100vw);z-index:25;box-shadow:-12px 0 36px #0008}}
+@media(max-width:760px){#app .app-shell.ai-is-open,#app .app-shell.sidebar-is-collapsed.ai-is-open{display:block}.xlpm-ai-panel{top:64px;width:min(100%,400px)}.xlpm-ai-toggle{padding:7px 9px;font-size:.8rem}}
+
+/* The two sidebars live beside the workspace, not inside it. */
+@media(min-width:1101px){
+ #app .app-shell{grid-template-columns:180px minmax(0,1fr) 0px;transition:grid-template-columns 220ms ease}
+ #app .app-shell.sidebar-is-collapsed{grid-template-columns:72px minmax(0,1fr) 0px}
+ #app .app-shell.ai-is-open{grid-template-columns:180px minmax(0,1fr) 340px}
+ #app .app-shell.sidebar-is-collapsed.ai-is-open{grid-template-columns:72px minmax(0,1fr) 340px}
+ .xlpm-ai-panel{opacity:0;transform:translateX(12px);transition:opacity 200ms ease,transform 220ms ease}
+ .ai-is-open .xlpm-ai-panel{opacity:1;transform:translateX(0)}
+}
+@media(min-width:761px){#app .app-shell.ai-is-open .workspace{border-top-right-radius:25px}}
+@media(max-width:1100px){
+ .xlpm-ai-panel{transform:translateX(100%);transition:transform 220ms ease}
+ .ai-is-open .xlpm-ai-panel{transform:translateX(0)}
+}
+@media(prefers-reduced-motion:reduce){#app .app-shell,.xlpm-ai-panel{transition:none!important}}
+
+.xlpm-ai-rail{position:relative;min-width:0;min-height:0;background:#161616}
+.xlpm-ai-panel{background:#161616;border:0}
+.xlpm-ai-toggle,.xlpm-ai-close{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:transparent;color:#edf1ec;border-radius:8px}
+.xlpm-ai-toggle{margin:1rem auto}
+.xlpm-ai-close .ui-icon{transform:scaleX(-1)}
+.ai-is-open .xlpm-ai-toggle{display:none}
+#app .app-shell .workspace{border-top-right-radius:25px}
+@media(min-width:761px){
+ #app .app-shell{grid-template-columns:180px minmax(0,1fr) 56px}
+ #app .app-shell.sidebar-is-collapsed{grid-template-columns:72px minmax(0,1fr) 56px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ #app .app-shell.ai-is-open{grid-template-columns:180px minmax(0,1fr) 56px}
+ #app .app-shell.sidebar-is-collapsed.ai-is-open{grid-template-columns:72px minmax(0,1fr) 56px}
+}
+@media(max-width:760px){
+ #app .app-shell{position:relative}
+ #app .app-shell .workspace{border-top-right-radius:14px}
+ .xlpm-ai-rail{position:absolute;top:12px;right:12px;background:transparent;z-index:24}
+ .xlpm-ai-toggle{margin:0}
+ #app .workspace{padding-top:3.65rem}
+}
+
+.xlpm-ai-context summary{font-size:.8rem;cursor:pointer}
+.xlpm-ai-starters{display:flex;flex-wrap:wrap;gap:.45rem}
+.xlpm-ai-starters button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:40px;padding:.4rem .75rem;cursor:pointer}
+.xlpm-ai-form textarea{border-radius:14px}
+.xlpm-ai-status[data-working]{display:flex;align-items:center;gap:.5rem}
+.xlpm-ai-status[data-working]::before{content:'';width:.7rem;height:.7rem;flex:none;border:2px solid #ffffff35;border-top-color:#b3f56d;border-radius:50%;animation:xlpm-ai-spin .8s linear infinite}
+@keyframes xlpm-ai-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.xlpm-ai-status[data-working]::before{animation:none}}
+.xlpm-ai-form .xlpm-ai-attach{display:inline-block;cursor:pointer;color:#b3f56d;margin:.5rem 0 0;padding:.15rem .25rem;background:transparent;border:0;font:inherit;font-size:.8rem}
+.xlpm-ai-attachments{display:flex;gap:.35rem;flex-wrap:wrap}
+.xlpm-ai-attachments button{border:1px solid #ffffff30;background:#212121;color:inherit;border-radius:40px;padding:.25rem .55rem;font-size:.75rem;overflow-wrap:anywhere}
+.xlpm-ai-head{align-items:center}
+.xlpm-ai-empty{font-size:1rem;font-weight:600;color:#eee;margin:8px 0 14px}
+.xlpm-ai-message{padding:0;margin:0 0 18px}
+.xlpm-ai-message[data-role=user]{background:#292929;border-radius:14px 14px 4px 14px;padding:10px 13px;margin-left:24px}
+.xlpm-ai-message[data-role=user] strong{color:#ccc}
+.xlpm-ai-message[data-activity]{border-left:2px solid #789852;padding:2px 0 2px 12px}
+.xlpm-ai-message[data-activity=failed]{border-color:#efa69a}
+.xlpm-ai-message[data-activity=failed] strong{color:#efa69a}
+.xlpm-ai-message details{font-size:.77rem;color:#c7c7c7;margin-top:8px}
+.xlpm-ai-message summary{cursor:pointer}
+.xlpm-ai-message ul{padding-left:18px}
+.xlpm-ai-message[data-activity=working] p{color:#d0d5cc}
+@media(prefers-reduced-motion:no-preference){
+ .xlpm-ai-message[data-activity=working] p{background:linear-gradient(100deg,#aeb4aa 20%,#f4ffe9 45%,#aeb4aa 70%);background-size:220% 100%;background-clip:text;color:transparent;animation:xlpm-ai-shimmer 1.8s linear infinite}
+ @keyframes xlpm-ai-shimmer{from{background-position:150% 0}to{background-position:-70% 0}}
+}
+.xlpm-ai-message[data-activity=timeline]{padding-block:.25rem;background:none;border:0;color:var(--muted,#aeb4aa);font-size:.8rem}
+.xlpm-ai-message[data-activity=timeline] strong{display:none}
+.xlpm-ai-message[data-activity=timeline] p{margin:0}
+@media(forced-colors:active){.xlpm-ai-message[data-activity=working] p{color:CanvasText;animation:none}}
+.xlpm-ai-head-actions{display:flex;gap:.25rem;align-items:center}.xlpm-ai-settings-button{border:0;background:none;color:#c6d0c2;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:40px}.xlpm-ai-settings-button:hover{background:#323832}.xlpm-ai-context[popover]{position:fixed;inset:var(--settings-top,5rem) var(--settings-right,1rem) auto auto;width:min(21rem,calc(100vw - 1rem));margin:0;background:#252825;color:#ebf1e8;border:1px solid #4c574b;border-radius:16px;padding:1rem;box-shadow:0 14px 46px #0007}.xlpm-ai-context[popover] label{margin-top:0}.xlpm-ai-context[popover] select{width:100%;max-width:100%}.xlpm-ai-context[popover] .xlpm-ai-starters{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0 0}.xlpm-ai-project-error{border-top:1px solid #594b45;padding-top:.6rem;margin-top:.8rem;color:#ffd0c4}.xlpm-ai-project-error p{margin:.3rem 0}.xlpm-ai-project-error button,.xlpm-ai-code-copy{color:inherit;border:1px solid #5e6759;background:none;border-radius:40px;padding:.3rem .55rem;font-size:.72rem;margin:.15rem .2rem .25rem 0}.xlpm-ai-usage{display:flex;align-items:center;justify-content:space-between;gap:.4rem;color:#bcc6b8;font-size:.72rem;margin:.45rem 0 0}.xlpm-ai-usage a,.xlpm-ai-message>a,.xlpm-ai-markdown a{color:#b3f56d;text-underline-offset:.2em}.xlpm-ai-form .xlpm-ai-attach{display:grid;place-items:center;border:1px solid #555d53;border-radius:40px;margin:0;padding:.55rem;color:#d6e3d3}.xlpm-ai-form .xlpm-ai-status:empty{display:none}.xlpm-ai-form .xlpm-ai-actions{justify-content:flex-start}.xlpm-ai-form .xlpm-ai-actions .primary{margin-left:auto}.xlpm-ai-markdown{font-size:.84rem;line-height:1.56;overflow-wrap:anywhere}.xlpm-ai-markdown :is(h1,h2,h3,h4,h5,h6){font-size:1em;margin:.65em 0 .35em}.xlpm-ai-markdown p{white-space:normal;margin:.42em 0}.xlpm-ai-markdown pre{max-width:100%;overflow:auto;background:#181b18;border-radius:9px;padding:.65rem;white-space:pre;font:12px/1.52 ui-monospace,monospace}.xlpm-ai-markdown :not(pre)>code{background:#303630;border-radius:4px;padding:.08rem .2rem}.xlpm-ai-markdown blockquote{border-inline-start:2px solid #8eac82;padding-inline-start:.65rem;margin-inline:.25rem}.xlpm-ai-markdown table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}.xlpm-ai-markdown td,.xlpm-ai-markdown th{padding:.35rem;border:1px solid #555d53}
+.xlpm-ai-funnel-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}.xlpm-ai-funnel-actions button{padding:.4rem .65rem;font-size:.8rem}

@@ -1,0 +1,9 @@
+.account-security{max-width:38rem;margin-top:1rem}
+.account-security h3{margin:0 0 .75rem}
+.account-security details{border-top:1px solid #3b403c;padding:1rem 0}
+.account-security summary{cursor:pointer;font-weight:700;line-height:1.5}
+.account-security summary:focus-visible{outline:2px solid #b3f56d;outline-offset:4px}
+.account-security form{max-width:30rem;padding:.25rem 0 0}
+.account-security form button{margin-top:.75rem}
+.account-security form p[role=status]{min-height:1.4em;margin-bottom:0}
+.account-delete-button{color:#ffb0a8;border-color:#b75f57}
