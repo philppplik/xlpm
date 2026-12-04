@@ -1,4 +1,4 @@
-name: Wasmer deploy
+name: xlpm CI
 
 on:
   pull_request:
@@ -25,37 +25,4 @@ jobs:
       - run: node --test *.test.mjs delivery/*.test.mjs
       - run: node --check marketing/server.mjs
 
-  deploy:
-    if: github.repository == 'philppplik/xlpm' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.WASMER_CLI_DEPLOY == 'enabled'
-    needs: test
-    runs-on: ubuntu-latest
-    concurrency:
-      group: xlpm-wasmer-production
-      cancel-in-progress: false
-    environment: production
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - uses: wasmerio/setup-wasmer@24b15c95293d23f89c68bd40dac76338f773e924
-        with:
-          version: '7.5.0'
-      - name: Deploy xlpm platform
-        run: wasmer deploy --build-remote --non-interactive --no-wait
-        env:
-          WASMER_TOKEN: ${{ secrets.WASMER_TOKEN }}
-      - name: Deploy delivery
-        working-directory: delivery
-        run: wasmer deploy --build-remote --non-interactive --no-wait
-        env:
-          WASMER_TOKEN: ${{ secrets.WASMER_TOKEN }}
-      - name: Deploy marketing
-        working-directory: marketing
-        run: wasmer deploy --build-remote --non-interactive --no-wait
-        env:
-          WASMER_TOKEN: ${{ secrets.WASMER_TOKEN }}
-      - name: Verify published services
-        run: |
-          curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 15 https://app.xlpm.de/api/session
-          curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 15 https://api.xlpm.de/v1/health
-          curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 15 --output /dev/null https://www.xlpm.de/documentation
+      - run: node --check ops/wasmer-pull-deploy.mjs
