@@ -1,6 +1,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 const routes = {'/':['index.html','text/html; charset=utf-8'],'/impressum':['impressum.html','text/html; charset=utf-8'],'/impressum.html':['impressum.html','text/html; charset=utf-8'],'/datenschutz':['datenschutz.html','text/html; charset=utf-8'],'/datenschutz.html':['datenschutz.html','text/html; charset=utf-8'],'/agb':['agb.html','text/html; charset=utf-8'],'/agb.html':['agb.html','text/html; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/not-found.css':['not-found.css','text/css; charset=utf-8'],'/legal.css':['legal.css','text/css; charset=utf-8'],'/xlpm-logo.svg':['xlpm-logo.svg','image/svg+xml'],'/CalSans-SemiBold.woff2':['CalSans-SemiBold.woff2','font/woff2']};
+routes['/xlpm-favicon.svg']=['xlpm-favicon.svg','image/svg+xml'];
 routes['/melden'] = ['melden.html', 'text/html; charset=utf-8'];
 routes['/docs.css'] = ['docs.css', 'text/css; charset=utf-8'];
 routes['/documentation'] = ['documentation/index.html', 'text/html; charset=utf-8'];
